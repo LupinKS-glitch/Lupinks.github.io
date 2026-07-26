@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Three simultaneous rally call calculators." />
+    <title>Multiple Rallies · Lupin Rally Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="multi-rally">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Lupin Rally Tools home">
+        <span class="brand-mark">L</span>
+        <span>Lupin Rally Tools</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="rally.html">Rally Caller</a>
+        <a class="active" aria-current="page" href="multi-rally.html">Multiple Rallies</a>
+        <a href="reinforcements.html">Reinforcements</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Three at once</p>
+          <h1>Multiple Rallies</h1>
+          <p>Build three independent rally schedules from one saved player library.</p>
+        </div>
+        <div class="utc-clock" aria-live="polite">
+          <span>Current time</span>
+          <strong data-clock>--:--:-- UTC</strong>
+        </div>
+      </div>
+
+      <div class="multi-layout">
+        <aside class="panel preset-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Library</p>
+              <h2>Player presets</h2>
+            </div>
+            <span class="count" id="multi-preset-count">0</span>
+          </div>
+          <label class="sr-only" for="multi-preset-list">Saved player presets</label>
+          <select id="multi-preset-list" class="listbox" size="9"></select>
+          <div class="assign-row">
+            <label for="multi-rally-choice">Add to</label>
+            <select id="multi-rally-choice" aria-label="Rally to receive selected player">
+              <option value="0">Rally 1</option>
+              <option value="1">Rally 2</option>
+              <option value="2">Rally 3</option>
+            </select>
+            <button class="button button-secondary" id="multi-use-preset" type="button">Add</button>
+          </div>
+          <p class="input-hint">A player may join each rally once.</p>
+
+          <form class="preset-form" id="multi-preset-form">
+            <h3>Save a player</h3>
+            <label>
+              Player name
+              <input id="multi-preset-name" autocomplete="off" placeholder="e.g. Lupin" required />
+            </label>
+            <label>
+              March time
+              <input id="multi-preset-march" inputmode="numeric" autocomplete="off" placeholder="In Seconds" required />
+            </label>
+            <div class="button-row">
+              <button class="button" type="submit">Save preset</button>
+              <button class="button button-ghost" id="multi-edit-preset" type="button">Edit</button>
+              <button class="icon-button danger" id="multi-delete-preset" type="button" aria-label="Delete selected preset">×</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="multi-workspace">
+          <div class="workspace-heading">
+            <div>
+              <p class="panel-kicker">Live calculation</p>
+              <h2>Rally groups</h2>
+            </div>
+            <div class="schedule-actions">
+              <button class="button button-primary" id="multi-calculate" type="button">Calculate all</button>
+              <button class="button button-secondary" id="multi-copy" type="button">Copy all calls</button>
+            </div>
+          </div>
+          <div class="rally-grid" id="multi-rally-grid"></div>
+        </section>
+      </div>
+      <p class="status-message" data-status aria-live="polite"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

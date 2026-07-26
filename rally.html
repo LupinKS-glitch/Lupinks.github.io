@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Single rally call calculator." />
+    <title>Rally Caller · Lupin Rally Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="rally">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Lupin Rally Tools home">
+        <span class="brand-mark">L</span>
+        <span>Lupin Rally Tools</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a class="active" aria-current="page" href="rally.html">Rally Caller</a>
+        <a href="multi-rally.html">Multiple Rallies</a>
+        <a href="reinforcements.html">Reinforcements</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Single rally</p>
+          <h1>Rally Caller</h1>
+          <p>Set individual call times for one synchronized landing.</p>
+        </div>
+        <div class="utc-clock" aria-live="polite">
+          <span>Current time</span>
+          <strong data-clock>--:--:-- UTC</strong>
+        </div>
+      </div>
+
+      <div class="app-layout">
+        <aside class="panel preset-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Library</p>
+              <h2>Player presets</h2>
+            </div>
+            <span class="count" id="rally-preset-count">0</span>
+          </div>
+
+          <label class="sr-only" for="rally-preset-list">Saved player presets</label>
+          <select id="rally-preset-list" class="listbox" size="9"></select>
+          <p class="input-hint">Choose a preset, then add it to this rally.</p>
+          <button class="button button-secondary wide" id="rally-use-preset" type="button">Add selected to rally</button>
+
+          <form class="preset-form" id="rally-preset-form">
+            <h3>Save a player</h3>
+            <label>
+              Player name
+              <input id="rally-preset-name" autocomplete="off" placeholder="e.g. Lupin" required />
+            </label>
+            <label>
+              March time
+              <input id="rally-preset-march" inputmode="numeric" autocomplete="off" placeholder="In Seconds" required />
+            </label>
+            <div class="button-row">
+              <button class="button" type="submit">Save preset</button>
+              <button class="button button-ghost" id="rally-edit-preset" type="button">Edit</button>
+              <button class="icon-button danger" id="rally-delete-preset" type="button" aria-label="Delete selected preset">×</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="panel rally-panel">
+          <div class="panel-heading rally-heading">
+            <div>
+              <p class="panel-kicker">Live calculation</p>
+              <h2>Call schedule</h2>
+            </div>
+            <div class="compact-field">
+              <label for="rally-prep">Preparation</label>
+              <div class="unit-input">
+                <input id="rally-prep" type="number" min="0" value="30" />
+                <span>sec</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-card" aria-live="polite">
+            <span>Expected impact</span>
+            <strong data-impact>--:--:-- UTC</strong>
+            <small>Includes a five-minute rally load.</small>
+          </div>
+
+          <div class="schedule-actions">
+            <button class="button button-primary" id="rally-calculate" type="button">Calculate calls</button>
+            <button class="button button-secondary" id="rally-copy" type="button">Copy calls</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>March</th>
+                  <th>Call at (UTC)</th>
+                  <th><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="rally-player-table">
+                <tr class="empty-row"><td colspan="4">Add a saved player to begin setting calls.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p class="status-message" data-status aria-live="polite"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

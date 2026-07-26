@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Reinforcement send-time calculator." />
+    <title>Reinforcements · Lupin Rally Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="reinforcements">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Lupin Rally Tools home">
+        <span class="brand-mark">L</span>
+        <span>Lupin Rally Tools</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="rally.html">Rally Caller</a>
+        <a href="multi-rally.html">Multiple Rallies</a>
+        <a class="active" aria-current="page" href="reinforcements.html">Reinforcements</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Reinforcement The Castle</p>
+          <h1>Reinforcement Timer</h1>
+          <br>
+          <p class="eyebrow">How to use it</p>
+          <p class="panel-kicker">1)Save Your Reinforcer</p>
+          <p class="panel-kicker">2)Lock Current Time</p>
+          <p class="panel-kicker">3)Write down the Movement start and Enemy March and Press on Calculate Enemy</p>
+          <p class="panel-kicker">4)Add the reinforcers</p>
+          </p>
+        </div>
+        <div class="utc-clock" aria-live="polite">
+          <span>Current time</span>
+          <strong data-clock>--:--:-- UTC</strong>
+        </div>
+        
+      </div>
+
+      <div class="reinforcement-layout">
+        <aside class="panel preset-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Library</p>
+              <h2>Saved reinforcers</h2>
+            </div>
+            <span class="count" id="reinforcement-preset-count">0</span>
+          </div>
+          <label class="sr-only" for="reinforcement-preset-list">Saved reinforcer presets</label>
+          <select id="reinforcement-preset-list" class="listbox" size="9"></select>
+          <button class="button button-secondary wide" id="reinforcement-use-preset" type="button">Add selected reinforcement</button>
+
+          <form class="preset-form" id="reinforcement-preset-form">
+            <h3>Save a reinforcer</h3>
+            <label>
+              Player name
+              <input id="reinforcement-preset-name" autocomplete="off" placeholder="e.g. Lupin" required />
+            </label>
+            <label>
+              March time
+              <input id="reinforcement-preset-march" inputmode="numeric" autocomplete="off" placeholder="In Seconds" required />
+              Add always a second on top of your march time, otherwise you will land the same second or a second earlier than the enemy.
+            </label>
+            <div class="button-row">
+              <button class="button" type="submit">Save preset</button>
+              <button class="button button-ghost" id="reinforcement-edit-preset" type="button">Edit</button>
+              <button class="icon-button danger" id="reinforcement-delete-preset" type="button" aria-label="Delete selected preset">×</button>
+            </div>
+          </form>
+
+        </aside>
+        
+        <section class="panel rally-panel reinforcement-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Incoming march</p>
+              <h2>Enemy landing</h2>
+            </div>
+          </div>
+
+          <div class="lock-card">
+            <div>
+              <span>Reference time</span>
+              <strong data-locked-time>Not locked</strong>
+            </div>
+            <div class="button-row">
+              <button class="button button-primary" id="reinforcement-lock" type="button">Lock current time</button>
+              <button class="button button-ghost" id="reinforcement-unlock" type="button">Unlock</button>
+            </div>
+          </div>
+
+          <div class="enemy-inputs">
+            <label>
+              Movement start (SS)
+              <input id="reinforcement-start" inputmode="numeric" placeholder="Seconds" />
+            </label>
+            <label>
+              Enemy march (SS)
+              <input id="reinforcement-enemy" inputmode="numeric" placeholder="Seconds" />
+            </label>
+            <button class="button button-primary" id="reinforcement-calculate-enemy" type="button">Calculate enemy</button>
+          </div>
+
+          <div class="impact-card classic" aria-live="polite">
+            <span>Enemy lands at</span>
+            <strong data-enemy-time>--:--:-- UTC</strong>
+            <small>Use a locked reference time for a stable calculation.</small>
+          </div>
+
+          <div class="schedule-actions">
+            <h2 class="section-title">Reinforcement calls</h2>
+            <div class="table-current-time" aria-live="polite">
+              <span>Current time (UTC)</span>
+              <strong data-clock>--:--:-- UTC</strong>
+            </div>
+            <button class="button button-secondary" id="reinforcement-copy" type="button">Copy calls</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>March</th>
+                  <th class="send-time">Send at (UTC)</th>
+                </tr>
+              </thead>
+              <tbody id="reinforcement-table">
+                <tr class="empty-row"><td colspan="3">Lock a reference time, then add reinforcements.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel enemy-library enemy-panel" aria-labelledby="enemy-library-title">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="panel-kicker">Enemy library</p>
+              <h2 id="enemy-library-title">Saved enemy marches</h2>
+            </div>
+            <span class="count" id="enemy-preset-count">0</span>
+          </div>
+          <label class="sr-only" for="enemy-preset-list">Saved enemy march presets</label>
+          <select id="enemy-preset-list" class="listbox" size="9"></select>
+          <button class="button button-secondary wide" id="enemy-use-preset" type="button">Use selected enemy march</button>
+          <p class="input-hint">Select a saved march to set it in the calculator.</p>
+
+          <form class="enemy-preset-form" id="enemy-preset-form">
+            <label>
+              Enemy or march name
+              <input id="enemy-preset-name" autocomplete="off" placeholder="e.g. Romeo" required />
+            </label>
+            <label>
+              Enemy march time
+              <input id="enemy-preset-march" inputmode="numeric" autocomplete="off" placeholder="In Seconds" required />
+            </label>
+            <div class="button-row">
+              <button class="button" type="submit">Save march</button>
+              <button class="button button-ghost" id="enemy-edit-preset" type="button">Edit</button>
+              <button class="icon-button danger" id="enemy-delete-preset" type="button" aria-label="Delete selected enemy march">×</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+      <p class="status-message" data-status aria-live="polite"></p>
+    </main>
+    <audio id="reinforcement-countdown" preload="auto">
+      <source src="assets/voice-countdown.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="app.js"></script>
+  </body>
+</html>
